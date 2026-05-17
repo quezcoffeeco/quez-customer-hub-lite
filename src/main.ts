@@ -206,3 +206,16 @@ async function main() {
 }
 
 main();
+
+// DEV ONLY — temporary storage-clear button for testing the redemption flow.
+// Remove this IIFE (and the .dev-clear-btn CSS rule) when ready for true launch.
+(function devClearStorageButton() {
+  const btn = document.createElement('button');
+  btn.className = 'dev-clear-btn';
+  btn.textContent = '🗑 Clear storage';
+  btn.addEventListener('click', () => {
+    resetOfferState();
+    window.location.href = window.location.pathname;
+  });
+  document.body.appendChild(btn);
+})();
