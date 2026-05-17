@@ -14,6 +14,10 @@ import { renderExpired } from './states/expired';
 import { formatTime, formatClock } from './utils/format';
 import type { Schedule, OfferState } from './types';
 
+// The Honey Drop — Google Forms endpoint (writes to a Google Sheet the owner controls).
+const HONEY_DROP_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScFIl5nD5JNzUJOM4acATYoJ6K9m-7o_1ABDg4K427o6AKnlQ/formResponse';
+const HONEY_DROP_FIELD = 'entry.1353353321';
+
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let schedule: Schedule;
 let tickInterval: number | undefined;
@@ -124,9 +128,20 @@ function render() {
         status.classList.remove('honey-drop-status--success');
       }
 
-      // v1 stub — v2 wires to Google Sheets via Forms backend
-      await new Promise(r => setTimeout(r, 600));
-      console.log('[Honey Drop signup stub]', email);
+      // POST to Google Forms. Response is opaque (mode: 'no-cors') — we
+      // can't read status, so we optimistically show success. The row lands
+      // in the linked Google Sheet within a few seconds.
+      const formData = new FormData();
+      formData.append(HONEY_DROP_FIELD, email);
+      try {
+        await fetch(HONEY_DROP_ACTION, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData,
+        });
+      } catch {
+        // Network failure only — opaque responses don't throw.
+      }
 
       if (status) {
         status.textContent = "You're in. See you Monday.";
