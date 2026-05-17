@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "updatedAt": "2026-05-11",
+  "locations": {
+    "north-liberty-lot": {
+      "name": "North Liberty Lot",
+      "address": "1234 Penn St, North Liberty, IA",
+      "coords": [41.7475, -91.6088],
+      "mapsUrl": "https://maps.google.com/?q=41.7475,-91.6088"
+    },
+    "coralville-main": {
+      "name": "Coralville Main",
+      "address": "500 1st Ave, Coralville, IA",
+      "coords": [41.6764, -91.5803],
+      "mapsUrl": "https://maps.google.com/?q=41.6764,-91.5803"
+    },
+    "ic-farmers-market": {
+      "name": "Iowa City Farmers Market",
+      "address": "Chauncey Swan Plaza, Iowa City, IA",
+      "coords": [41.6611, -91.5305],
+      "mapsUrl": "https://maps.google.com/?q=41.6611,-91.5305"
+    }
+  },
+  "schedule": [
+    {
+      "locationId": "coralville-main",
+      "start": "2026-05-14",
+      "end":   "2026-05-16",
+      "hours": "7am–6pm",
+      "note":  null
+    },
+    {
+      "locationId": "ic-farmers-market",
+      "start": "2026-05-17",
+      "end":   "2026-05-17",
+      "hours": "8am–1pm",
+      "note":  "Farmers Market booth"
+    },
+    {
+      "locationId": "north-liberty-lot",
+      "start": "2026-05-18",
+      "end":   "2026-05-20",
+      "hours": "7am–6pm",
+      "note":  null
+    },
+    {
+      "locationId": "coralville-main",
+      "start": "2026-05-21",
+      "end":   "2026-05-23",
+      "hours": "7am–6pm",
+      "note":  null
+    }
+  ]
+}
